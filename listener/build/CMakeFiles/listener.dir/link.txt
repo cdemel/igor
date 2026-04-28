@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/listener.dir/link.d CMakeFiles/listener.dir/main.cpp.o -o listener  /usr/lib/libcurl.so -lasound -lpocketsphinx /usr/lib/libcurl.so

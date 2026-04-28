@@ -1,0 +1,6 @@
+Flask
+requests
+openai-whisper
+sounddevice
+numpy
+pyttsx3

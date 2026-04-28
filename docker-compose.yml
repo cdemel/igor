@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  query_server:
+    build: 
+      context: ./query_server
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+
+  gemma_bot:
+    build:
+      context: ./gemma_bot
+      dockerfile: Dockerfile
+    ports:
+      - "14159:14159"
+    environment:
+      - QUERY_SERVER_URL=http://query_server:5000/search
+      - HF_TOKEN=${HF_TOKEN}
+    depends_on:
+      - query_server
+
+  whisper_server:
+    build:
+      context: ./whisper_server
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    environment:
+      - GEMMA_URL=http://gemma_bot:14159/ask
+    devices:
+      - "/dev/snd:/dev/snd"
+    volumes:
+      - ./whisper_server/log:/app/log
+    depends_on:
+      - gemma_bot

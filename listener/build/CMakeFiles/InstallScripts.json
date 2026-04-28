@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/craig/git/igor/listener/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
